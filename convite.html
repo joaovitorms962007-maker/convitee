@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Convite 💖</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+
+.coracao{
+position:absolute;
+font-size:25px;
+animation: subir 6s infinite linear;
+}
+
+@keyframes subir{
+from{transform:translateY(100vh);}
+to{transform:translateY(-20vh);}
+}
+
+
+.card{
+background:white;
+width:90%;
+max-width:420px;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px #0005;
+z-index:2;
+}
+
+
+h1{
+color:#ff3366;
+}
+
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+
+button{
+padding:14px 25px;
+border:none;
+border-radius:20px;
+font-size:18px;
+cursor:pointer;
+}
+
+
+#sim{
+background:#ff3366;
+color:white;
+margin-right:10px;
+}
+
+
+#nao{
+background:#777;
+color:white;
+position:absolute;
+}
+
+
+#outro{
+display:none;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="coracao" style="left:10%">💖</div>
+<div class="coracao" style="left:30%;animation-delay:2s">❤️</div>
+<div class="coracao" style="left:70%;animation-delay:1s">💕</div>
+<div class="coracao" style="left:85%;animation-delay:3s">💗</div>
+
+
+
+<div class="card">
+
+<h1>Tenho um convite pra você 💌</h1>
+
+<p>
+Aceita sair comigo? 😌
+</p>
+
+
+<div>
+
+<button id="sim" onclick="mostrarForm()">
+Sim 💖
+</button>
+
+
+<button id="nao">
+Não 😭
+</button>
+
+</div>
+
+
+
+<div id="form" style="display:none">
+
+
+<br>
+
+<label>Escolhe o dia 📅</label>
+
+<input type="date" id="dia">
+
+
+<label>Escolhe a comida 🍽️</label>
+
+<select id="comida">
+
+<option value="">Escolha...</option>
+
+<option>🍕 Pizza</option>
+<option>🍔 Hambúrguer</option>
+<option>🍣 Sushi</option>
+<option>🍝 Massa</option>
+<option>🍦 Sorvete</option>
+<option>☕ Café</option>
+<option value="outros">✨ Outros</option>
+
+</select>
+
+
+<input id="outro" placeholder="Qual comida?" >
+
+
+
+<button id="sim" onclick="enviar()">
+Confirmar 💌
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let nao=document.getElementById("nao");
+
+
+function fugir(){
+
+
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-50);
+
+
+nao.style.left=x+"px";
+nao.style.top=y+"px";
+
+
+}
+
+
+nao.addEventListener("mouseover",fugir);
+nao.addEventListener("click",fugir);
+
+
+
+document.getElementById("comida")
+.addEventListener("change",function(){
+
+if(this.value=="outros"){
+
+document.getElementById("outro").style.display="block";
+
+}else{
+
+document.getElementById("outro").style.display="none";
+
+}
+
+});
+
+
+
+
+function mostrarForm(){
+
+document.getElementById("form").style.display="block";
+
+nao.style.display="none";
+
+}
+
+
+
+function enviar(){
+
+
+let dia=document.getElementById("dia").value;
+
+let comida=document.getElementById("comida").value;
+
+let outro=document.getElementById("outro").value;
+
+
+
+if(comida=="outros"){
+comida="✨ "+outro;
+}
+
+
+
+if(!dia || !comida){
+
+alert("Escolhe o dia e a comida 😅");
+
+return;
+
+}
+
+
+
+let msg=
+`Aceitou sair comigo 😍💖
+
+📅 Dia: ${dia}
+
+🍽️ Comida: ${comida}`;
+
+
+let numero="5538999938118";
+
+
+window.open(
+"https://wa.me/"+numero+"?text="+encodeURIComponent(msg),
+"_blank"
+);
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
